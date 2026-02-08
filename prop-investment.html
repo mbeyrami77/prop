@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پراپ کپیتال - سرمایه‌گذاری هوشمند در حساب‌های پراپ</title>
+    
+    <!-- Telegram Mini App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #b8b8b8;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 36px;
+            color: #00ff88;
+            margin-bottom: 10px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 255, 136, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            margin: 0 auto 20px;
+        }
+
+        /* Investment Packages */
+        .packages {
+            padding: 80px 0;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .package-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+        }
+
+        .package-card:hover {
+            border-color: #00d4ff;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.2);
+        }
+
+        .package-card.featured {
+            border-color: #00ff88;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 255, 136, 0.1));
+        }
+
+        .package-name {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #00d4ff;
+        }
+
+        .package-price {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .package-price span {
+            font-size: 20px;
+            color: #b8b8b8;
+        }
+
+        .package-features {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .package-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .package-features li::before {
+            content: '✓';
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            color: #000;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Calculator */
+        .calculator {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .calc-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .calc-input-group {
+            margin-bottom: 30px;
+        }
+
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #00d4ff;
+        }
+
+        .calc-input-group input,
+        .calc-input-group select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .calc-result {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 255, 136, 0.2));
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .calc-result h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #00ff88;
+        }
+
+        .calc-result .amount {
+            font-size: 48px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        /* Dashboard Preview */
+        .dashboard-preview {
+            padding: 80px 0;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .balance-display {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 255, 136, 0.1));
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .balance-display h4 {
+            color: #b8b8b8;
+            margin-bottom: 10px;
+        }
+
+        .balance-display .balance {
+            font-size: 56px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 60px 0 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: #00d4ff;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #b8b8b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #00ff88;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b8b8b8;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00d4ff;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            color: #000;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .package-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">💎 پراپ کپیتال</div>
+                <ul class="nav-links">
+                    <li><a href="#home">خانه</a></li>
+                    <li><a href="#how-it-works">نحوه کار</a></li>
+                    <li><a href="#packages">پکیج‌ها</a></li>
+                    <li><a href="#calculator">محاسبه‌گر سود</a></li>
+                    <li><a href="#dashboard">داشبورد</a></li>
+                </ul>
+                <a href="#" class="cta-btn" onclick="openModal('register')">ثبت نام</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>سرمایه‌گذاری هوشمند در حساب‌های پراپ</h1>
+            <p>با سرمایه‌گذاری از 10 دلار، در سود حساب‌های پراپ 250K سهیم شوید و درآمد ماهانه کسب کنید</p>
+            <a href="#packages" class="cta-btn">شروع سرمایه‌گذاری</a>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>2-5%</h3>
+                    <p>سود ماهانه تقریبی</p>
+                </div>
+                <div class="stat-card">
+                    <h3>250K</h3>
+                    <p>حجم حساب پراپ</p>
+                </div>
+                <div class="stat-card">
+                    <h3>100</h3>
+                    <p>سهام هر حساب</p>
+                </div>
+                <div class="stat-card">
+                    <h3>80%</h3>
+                    <p>سود خالص سرمایه‌گذار</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">چگونه کار می‌کند؟</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>خرید سهام</h3>
+                    <p>حداقل 1 سهم (10 دلار) از حساب پراپ 250K خریداری کنید</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>تایید حساب</h3>
+                    <p>ما حساب پراپ را خریداری و چلنج را پاس می‌کنیم</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>معامله‌گری</h3>
+                    <p>تیم حرفه‌ای ما حساب را مدیریت و معامله می‌کند</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>دریافت سود</h3>
+                    <p>سود ماهانه به نسبت سهام شما پرداخت می‌شود</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages -->
+    <section class="packages" id="packages">
+        <div class="container">
+            <h2 class="section-title">پکیج‌های سرمایه‌گذاری</h2>
+            <div class="package-grid">
+                <div class="package-card">
+                    <div class="package-name">استارتر</div>
+                    <div class="package-price">$10 <span>/ 1 سهم</span></div>
+                    <ul class="package-features">
+                        <li>1 سهم از حساب 250K</li>
+                        <li>سود ماهانه تقریبی: $36</li>
+                        <li>بازگشت سرمایه: 3.6 ماه</li>
+                        <li>پشتیبانی 24/7</li>
+                        <li>داشبورد اختصاصی</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('starter', 1, 10)">خرید پکیج</button>
+                </div>
+
+                <div class="package-card featured">
+                    <div class="package-name">حرفه‌ای</div>
+                    <div class="package-price">$100 <span>/ 10 سهم</span></div>
+                    <ul class="package-features">
+                        <li>10 سهم از حساب 250K</li>
+                        <li>سود ماهانه تقریبی: $360</li>
+                        <li>بازگشت سرمایه: 3.6 ماه</li>
+                        <li>اولویت در پشتیبانی</li>
+                        <li>گزارشات تحلیلی</li>
+                        <li>مشاوره رایگان</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('pro', 10, 100)">خرید پکیج</button>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-name">پریمیوم</div>
+                    <div class="package-price">$500 <span>/ 50 سهم</span></div>
+                    <ul class="package-features">
+                        <li>50 سهم از حساب 250K</li>
+                        <li>سود ماهانه تقریبی: $1,800</li>
+                        <li>بازگشت سرمایه: 3.6 ماه</li>
+                        <li>مدیر حساب اختصاصی</li>
+                        <li>دسترسی به استراتژی‌ها</li>
+                        <li>برداشت سریع‌تر سود</li>
+                    </ul>
+                    <button class="buy-btn" onclick="buyPackage('premium', 50, 500)">خرید پکیج</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="calculator" id="calculator">
+        <div class="container">
+            <h2 class="section-title">محاسبه‌گر سود</h2>
+            <div class="calc-container">
+                <div class="calc-input-group">
+                    <label>تعداد سهام:</label>
+                    <input type="number" id="shares" value="1" min="1" max="100" oninput="calculateProfit()">
+                </div>
+                <div class="calc-input-group">
+                    <label>رشد ماهانه حساب (درصد):</label>
+                    <select id="growth" onchange="calculateProfit()">
+                        <option value="2">2% (محافظه‌کارانه)</option>
+                        <option value="3">3% (متوسط)</option>
+                        <option value="4">4% (خوش‌بینانه)</option>
+                        <option value="5">5% (عالی)</option>
+                    </select>
+                </div>
+                
+                <div class="calc-result">
+                    <h3>سود تقریبی ماهانه شما:</h3>
+                    <div class="amount" id="monthlyProfit">$36</div>
+                    <p style="margin-top: 20px; color: #b8b8b8;">سرمایه اولیه: $<span id="investment">10</span></p>
+                    <p style="color: #b8b8b8;">سود سالانه: $<span id="yearlyProfit">432</span></p>
+                    <p style="color: #00ff88; font-weight: bold; margin-top: 10px;">ROI سالانه: <span id="roi">432</span>%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="dashboard-preview" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">داشبورد سرمایه‌گذاری</h2>
+            <div class="dashboard-card">
+                <div class="balance-display">
+                    <h4>موجودی کل</h4>
+                    <div class="balance">$1,245.00</div>
+                    <p style="color: #00ff88; margin-top: 10px;">↑ +$245 سود این ماه</p>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>15</h3>
+                        <p>تعداد سهام</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>$150</h3>
+                        <p>سرمایه اولیه</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>$540</h3>
+                        <p>سود ماهانه</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>360%</h3>
+                        <p>ROI سالانه</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>درباره ما</h3>
+                    <p>پلتفرم حرفه‌ای سرمایه‌گذاری در حساب‌های پراپ با تیم معامله‌گر باتجربه</p>
+                </div>
+                <div class="footer-section">
+                    <h3>لینک‌های مفید</h3>
+                    <ul>
+                        <li><a href="#">قوانین و مقررات</a></li>
+                        <li><a href="#">سوالات متداول</a></li>
+                        <li><a href="#">راهنمای سرمایه‌گذاری</a></li>
+                        <li><a href="#">تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>پشتیبانی</h3>
+                    <ul>
+                        <li><a href="#">تلگرام: @PropCapitalSupport</a></li>
+                        <li><a href="#">ایمیل: <span class="__cf_email__" data-cfemail="691a1c1919061b1d29191b06190a0819001d0805470a0604">[email&#160;protected]</span></a></li>
+                        <li><a href="#">ساعت پاسخگویی: 24/7</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 پراپ کپیتال. تمامی حقوق محفوظ است.</p>
+                <p style="margin-top: 10px; color: #888; font-size: 14px;">⚠️ سرمایه‌گذاری در بازارهای مالی همواره با ریسک همراه است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="buyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>خرید سهام</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>نام و نام خانوادگی:</label>
+                <input type="text" placeholder="نام کامل خود را وارد کنید">
+            </div>
+            <div class="form-group">
+                <label>ایمیل:</label>
+                <input type="email" placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+                <label>تعداد سهام:</label>
+                <input type="number" id="modalShares" value="1" min="1" max="100">
+            </div>
+            <div class="form-group">
+                <label>مبلغ قابل پرداخت:</label>
+                <input type="text" id="modalAmount" readonly value="$10">
+            </div>
+            <button class="submit-btn">پرداخت و خرید</button>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ═══════════════════════════════════════════════════════
+        // 🔷 Telegram Mini App Integration
+        // ═══════════════════════════════════════════════════════
+        if (window.Telegram && window.Telegram.WebApp) {
+            let tg = window.Telegram.WebApp;
+            
+            // باز کردن کامل Mini App
+            tg.expand();
+            
+            // تنظیم رنگ‌ها
+            tg.setHeaderColor('#0f0c29');
+            tg.setBackgroundColor('#0f0c29');
+            
+            // دریافت اطلاعات کاربر
+            let telegramUser = tg.initDataUnsafe.user;
+            
+            if (telegramUser) {
+                console.log('✅ کاربر تلگرام:', telegramUser.first_name);
+                console.log('🆔 آیدی:', telegramUser.id);
+            }
+            
+            // فعال کردن تایید بستن
+            tg.enableClosingConfirmation();
+        }
+        
+        // ═══════════════════════════════════════════════════════
+        // Calculator
+        function calculateProfit() {
+            const shares = parseInt(document.getElementById('shares').value) || 1;
+            const growth = parseFloat(document.getElementById('growth').value) || 2;
+            
+            const accountSize = 250000;
+            const monthlyGrowth = accountSize * (growth / 100);
+            const propFirmShare = monthlyGrowth * 0.9; // 90% from prop firm
+            const ourShare = propFirmShare * 0.8; // 80% to investors
+            const profitPerShare = ourShare / 100;
+            const totalMonthlyProfit = profitPerShare * shares;
+            const yearlyProfit = totalMonthlyProfit * 12;
+            const investment = shares * 10;
+            const roi = ((yearlyProfit / investment) * 100).toFixed(0);
+            
+            document.getElementById('monthlyProfit').textContent = '$' + totalMonthlyProfit.toFixed(0);
+            document.getElementById('investment').textContent = investment;
+            document.getElementById('yearlyProfit').textContent = yearlyProfit.toFixed(0);
+            document.getElementById('roi').textContent = roi;
+        }
+
+        // Modal functions
+        function openModal(type) {
+            document.getElementById('buyModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('buyModal').style.display = 'none';
+        }
+
+        function buyPackage(type, shares, amount) {
+            document.getElementById('modalShares').value = shares;
+            document.getElementById('modalAmount').value = '$' + amount;
+            openModal('buy');
+        }
+
+        // Update modal amount on share change
+        document.getElementById('modalShares').addEventListener('input', function() {
+            const shares = parseInt(this.value) || 1;
+            document.getElementById('modalAmount').value = '$' + (shares * 10);
+        });
+
+        // Initialize calculator
+        calculateProfit();
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelec
